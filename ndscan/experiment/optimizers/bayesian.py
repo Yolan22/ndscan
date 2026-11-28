@@ -169,8 +169,6 @@ class BayesianOptimizer(Optimizer):
 
         # Pooled reference-shot noise calibration
         self.reference_shot_std = 0.07
-     
-        self.calibrated_objective_var = self.reference_shot_std**2
         self.num_failed_points = 0  # told a non-finite value, so discarded
 
     def ask(self) -> tuple[float, ...]:
@@ -259,7 +257,6 @@ class BayesianOptimizer(Optimizer):
         # Noise calibration 
         if ref_std_dev > 0:
             self.reference_shot_std = ref_std_dev
-            self.calibrated_objective_var = self.reference_shot_std**2
 
         # convert to torch tensors and append the data set with the new point(s)
         self.init_y = torch.cat((
